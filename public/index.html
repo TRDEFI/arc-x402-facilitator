@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TRDEFI Arc x402 Facilitator</title>
+  </head>
+  <body style="font-family: ui-sans-serif, system-ui, sans-serif; max-width: 640px; margin: 60px auto; padding: 0 20px; line-height: 1.6;">
+    <h1>TRDEFI Arc x402 Facilitator</h1>
+    <p>
+      An x402 facilitator for <strong>Arc</strong> (<code>eip155:5042</code>): it verifies and
+      settles <code>exact</code> (EIP-3009) USDC payments on Arc. Non-custodial — it only
+      broadcasts the authorization the payer already signed.
+    </p>
+    <ul>
+      <li><code>POST /verify</code> — verify a payment</li>
+      <li><code>POST /settle</code> — settle on-chain</li>
+      <li><code>GET /supported</code> — supported schemes and networks</li>
+      <li><code>GET /health</code> — health + facilitator address</li>
+    </ul>
+    <p>
+      Point any x402 resource server's facilitator URL at this origin. Arc's native token is
+      USDC, so payments and gas are both USDC.
+    </p>
+  </body>
+</html>

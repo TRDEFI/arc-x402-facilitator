@@ -1,0 +1,7 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  command = "echo 'functions are bundled by Netlify'"
+
+[functions]
+  node_bundler = "esbuild"
