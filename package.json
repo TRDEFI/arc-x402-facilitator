@@ -7,7 +7,8 @@
   "scripts": {
     "start": "tsx index.ts",
     "dev": "tsx watch index.ts",
-    "audit": "node scripts/audit-x402-consistency.mjs"
+    "audit": "node scripts/audit-x402-consistency.mjs",
+    "test:paid-call": "node test-live-v2-paid-call.mjs"
   },
   "dependencies": {
     "@x402/core": "^2.27.0",
