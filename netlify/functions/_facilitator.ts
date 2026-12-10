@@ -82,11 +82,26 @@ export function getFacilitator(): { facilitator: x402Facilitator; address: strin
   return { facilitator, address: evmAccount.address };
 }
 
-export function json(body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { "content-type": "application/json; charset=utf-8" },
-  });
+export function json(body: unknown, status = 200, cacheSeconds = 0): Response {
+  const headers: Record<string, string> = {
+    "content-type": "application/json; charset=utf-8",
+  };
+  if (cacheSeconds > 0) {
+    // /supported and /health answer the same thing on every call: the network
+    // and the fee-payer address. Netlify bills one function invocation per
+    // request, and uptime probes poll these two endpoints continuously, so an
+    // uncached answer burns the free plan's invocation allowance for no reason.
+    // Cache at the CDN and never reach the function on a hit.
+    const cc = `public, max-age=${cacheSeconds}, s-maxage=${cacheSeconds}, stale-while-revalidate=${cacheSeconds * 5}`;
+    headers["Cache-Control"] = cc;
+    // `durable` is Netlify's own directive: it is what makes the edge actually
+    // serve the stored copy instead of re-invoking the function on every call.
+    headers["Netlify-CDN-Cache-Control"] = `${cc}, durable`;
+  } else {
+    // verify/settle carry payment state: never cached.
+    headers["Cache-Control"] = "no-store";
+  }
+  return new Response(JSON.stringify(body), { status, headers });
 }
 
 export type { PaymentPayload, PaymentRequirements, SettleResponse, VerifyResponse, Context };
